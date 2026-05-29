@@ -434,7 +434,23 @@ footer{background:var(--navy);padding:28px 60px;display:flex;align-items:center;
     <div id="cart-items"></div>
   </div>
   <div class="cart-footer" id="cart-footer" style="display:none;">
+    <!-- Promo code -->
+    <div style="margin-bottom:16px;">
+      <div style="display:flex;gap:8px;">
+        <input id="promo-input" type="text" placeholder="Código promocional" style="flex:1;border:1px solid var(--bdr);padding:10px 14px;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--navy);outline:none;letter-spacing:.08em;text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()">
+        <button onclick="applyPromo()" style="background:var(--navy);color:var(--white);border:none;font-family:'DM Sans',sans-serif;font-size:9px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;padding:10px 16px;white-space:nowrap;">Aplicar</button>
+      </div>
+      <div id="promo-msg" style="font-size:11px;margin-top:7px;display:none;padding:8px 12px;border-radius:2px;"></div>
+    </div>
     <div class="cart-total-row">
+      <span class="cart-total-lbl">Subtotal</span>
+      <span style="font-size:14px;color:var(--muted);" id="cart-subtotal">€0</span>
+    </div>
+    <div id="promo-row" style="display:none;" class="cart-total-row">
+      <span class="cart-total-lbl" style="color:#1a5c38;">— Código SONG</span>
+      <span style="font-size:14px;color:#1a5c38;font-weight:500;">−€50</span>
+    </div>
+    <div class="cart-total-row" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--bdr);margin-bottom:16px;">
       <span class="cart-total-lbl">Total</span>
       <span class="cart-total-val" id="cart-total">€0</span>
     </div>
@@ -913,11 +929,49 @@ function bumpCount(){
   setTimeout(()=>el.classList.remove('bump'),250);
 }
 
+let promoApplied = false;
+
+function applyPromo(){
+  const input = document.getElementById('promo-input');
+  const msg   = document.getElementById('promo-msg');
+  const code  = input.value.trim().toUpperCase();
+  msg.style.display='block';
+  if(code === 'SONG'){
+    promoApplied = true;
+    input.disabled = true;
+    msg.style.background='#f0faf4';
+    msg.style.color='#1a5c38';
+    msg.style.border='1px solid #b7e4c7';
+    msg.textContent='✓ Código válido! −€50 aplicados à sua encomenda.';
+    updateCartUI();
+  } else if(code === ''){
+    msg.style.background='#fdf0ef';
+    msg.style.color='#C0392B';
+    msg.style.border='1px solid #f5c6c2';
+    msg.textContent='Por favor, introduza um código promocional.';
+  } else {
+    promoApplied = false;
+    msg.style.background='#fdf0ef';
+    msg.style.color='#C0392B';
+    msg.style.border='1px solid #f5c6c2';
+    msg.textContent='Código inválido. Verifique e tente novamente.';
+    updateCartUI();
+  }
+}
+
 function updateCartUI(){
-  const total=cart.reduce((s,i)=>s+CAPS[i.capId].price*i.qty,0);
+  const subtotal=cart.reduce((s,i)=>s+CAPS[i.capId].price*i.qty,0);
+  const discount=promoApplied ? Math.min(50, subtotal) : 0;
+  const total=Math.max(0, subtotal - discount);
   const count=cart.reduce((s,i)=>s+i.qty,0);
+
   document.getElementById('cart-count').textContent=count;
-  document.getElementById('cart-total').textContent=`€${total}`;
+  const subEl=document.getElementById('cart-subtotal');
+  const totEl=document.getElementById('cart-total');
+  const promoRow=document.getElementById('promo-row');
+  if(subEl) subEl.textContent=`€${subtotal}`;
+  if(totEl) totEl.textContent=`€${total}`;
+  if(promoRow) promoRow.style.display=promoApplied?'flex':'none';
 
   const body=document.getElementById('cart-items');
   const empty=document.getElementById('cart-empty');
@@ -972,6 +1026,15 @@ function closeCart(){
 /* ── CHECKOUT ── */
 function goCheckout(){
   closeCart();
+  // Reset payment page state
+  const payWrap = document.querySelector('#pg-pay .pay-wrap');
+  if(payWrap) payWrap.style.display='';
+  const conf = document.getElementById('pay-confirm');
+  if(conf) conf.style.display='none';
+  const err = document.getElementById('pay-error');
+  if(err) err.style.display='none';
+  document.querySelectorAll('#pg-pay .pay-in').forEach(f=>f.style.borderColor='');
+
   // Build order summary
   const items=document.getElementById('order-items');
   items.innerHTML='';
@@ -992,17 +1055,85 @@ function goCheckout(){
     `;
     items.appendChild(d);
   });
+  const discount = promoApplied ? Math.min(50, total) : 0;
+  const finalTotal = Math.max(0, total - discount);
   document.getElementById('order-sub').textContent=`€${total}`;
-  document.getElementById('order-total').textContent=`€${total}`;
+  // promo row in order summary
+  let promoSumRow = document.getElementById('order-promo-row');
+  if(!promoSumRow){
+    promoSumRow = document.createElement('div');
+    promoSumRow.id='order-promo-row';
+    promoSumRow.className='order-row';
+    promoSumRow.innerHTML=`<span style="color:#1a5c38;">Código SONG</span><span style="color:#1a5c38;font-weight:500;">−€50</span>`;
+    document.getElementById('order-sub').parentNode.after(promoSumRow);
+  }
+  promoSumRow.style.display = promoApplied ? 'flex' : 'none';
+  document.getElementById('order-total').textContent=`€${finalTotal}`;
   go('pay');
 }
 
 function submitPay(btn){
-  btn.textContent='✓ Encomenda Confirmada';
-  btn.style.background='#1a5c38';
+  // Collect all pay-in fields
+  const fields = document.querySelectorAll('#pg-pay .pay-in');
+  let allFilled = true;
+  fields.forEach(f=>{
+    f.style.borderColor='';
+    if(!f.value.trim()){ f.style.borderColor='#C0392B'; allFilled=false; }
+  });
+
+  if(!allFilled){
+    // Show error message
+    let err = document.getElementById('pay-error');
+    if(!err){
+      err=document.createElement('div');
+      err.id='pay-error';
+      err.style.cssText='background:#fdf0ef;border-left:3px solid #C0392B;padding:14px 16px;font-size:12px;color:#C0392B;margin-bottom:20px;line-height:1.7;font-family:DM Sans,sans-serif;';
+      btn.parentNode.insertBefore(err,btn);
+    }
+    err.textContent='⚠ Por favor, preencha todos os campos antes de confirmar a encomenda.';
+    err.style.display='block';
+    return;
+  }
+
+  // Hide error if exists
+  const err=document.getElementById('pay-error');
+  if(err) err.style.display='none';
+
+  // Show confirmation screen, hide pay page content
+  const payWrap = document.querySelector('#pg-pay .pay-wrap');
+  payWrap.style.display='none';
+
+  let conf = document.getElementById('pay-confirm');
+  if(!conf){
+    conf=document.createElement('div');
+    conf.id='pay-confirm';
+    conf.style.cssText='min-height:calc(100vh - 70px);display:flex;align-items:center;justify-content:center;background:#F4F6F9;';
+    conf.innerHTML=`
+      <div style="text-align:center;max-width:520px;padding:60px 40px;">
+        <div style="width:64px;height:64px;background:#0E1B2E;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 28px;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M5 13l4 4L19 7" stroke="#C9A84C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div style="font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:#0E1B2E;margin-bottom:12px;">Obrigado pela sua encomenda!</div>
+        <div style="font-size:13px;color:#8A96A8;line-height:1.9;font-weight:300;margin-bottom:36px;">
+          A sua encomenda foi recebida com sucesso.<br>
+          Receberá um email de confirmação em breve.<br>
+          <strong style="color:#0E1B2E;">Entrega prevista: 3 a 5 dias úteis.</strong>
+        </div>
+        <button onclick="go('home')" style="background:#0E1B2E;color:#fff;border:none;font-family:'DM Sans',sans-serif;font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;padding:15px 36px;">
+          Voltar ao Início
+        </button>
+      </div>
+    `;
+    document.getElementById('pg-pay').appendChild(conf);
+  } else {
+    conf.style.display='flex';
+  }
+
+  // Clear cart
   cart=[];
   updateCartUI();
-  setTimeout(()=>{ btn.textContent='Confirmar Encomenda'; btn.style.background=''; },3500);
 }
 
 /* ── CONTACT FORM ── */
