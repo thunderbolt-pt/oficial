@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thunderbõlt × São Lourenço do Barrocal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E2C97E;
+    --gold-dark: #8B6914;
+    --black: #0A0A0A;
+    --off-white: #F8F5EF;
+    --warm-gray: #C8C0B4;
+    --dark-bg: #111009;
+    --text-muted: #8A8070;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--dark-bg);
+    color: var(--off-white);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s ease, width 0.3s, height 0.3s;
+    transform: translate(-50%, -50%);
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 28px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(10,10,9,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(2px);
+  }
+
+  .nav-logo-tb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: 13px;
+    letter-spacing: 0.35em;
+    color: var(--off-white);
+    text-decoration: none;
+  }
+  .nav-logo-tb img { height: 28px; filter: brightness(0) invert(1); }
+
+  .nav-sep {
+    color: var(--gold);
+    font-size: 18px;
+    font-weight: 200;
+    margin: 0 20px;
+  }
+
+  .nav-logo-bar {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    color: var(--warm-gray);
+    text-decoration: none;
+    font-style: italic;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--warm-gray);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    font-weight: 400;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    padding: 10px 22px;
+    cursor: none;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  /* PAGES */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ========================
+     PAGE 1 — HERO
+  ======================== */
+  #page-home {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.04) 0%, transparent 50%),
+      linear-gradient(135deg, #0D0C09 0%, #111009 50%, #0A0A08 100%);
+  }
+
+  .hero-grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 200px;
+  }
+
+  /* Decorative lines */
+  .hero-line-left {
+    position: absolute;
+    left: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 200px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    opacity: 0.4;
+  }
+  .hero-line-right {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 200px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    opacity: 0.4;
+  }
+
+  .hero-content {
+    text-align: center;
+    z-index: 2;
+    animation: heroFade 1.4s ease forwards;
+    opacity: 0;
+  }
+
+  @keyframes heroFade {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    font-weight: 400;
+  }
+
+  .hero-collab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    margin-bottom: 50px;
+  }
+
+  .hero-tb-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-tb-logo .bolt {
+    width: 48px;
+    height: 70px;
+  }
+  .hero-tb-logo .brand-name {
+    font-size: 11px;
+    letter-spacing: 0.45em;
+    font-weight: 400;
+    color: var(--off-white);
+  }
+
+  .hero-x {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    color: var(--gold);
+    opacity: 0.6;
+    font-weight: 300;
+  }
+
+  .hero-bar-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-bar-logo .bar-emblem {
+    width: 56px;
+    height: 56px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--gold);
+    font-weight: 300;
+  }
+  .hero-bar-logo .bar-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--warm-gray);
+    font-style: italic;
+    text-align: center;
+    max-width: 140px;
+    line-height: 1.6;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 7vw, 90px);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--off-white);
+    margin-bottom: 30px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 60px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 2;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    cursor: none;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--warm-gray);
+    border: 1px solid rgba(200,192,180,0.3);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    cursor: none;
+    text-decoration: none;
+    font-weight: 400;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-ghost:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-muted);
+    font-size: 8px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* ========================
+     PAGE 2 — PARCERIA
+  ======================== */
+  #page-parceria {
+    background: var(--off-white);
+    color: var(--black);
+  }
+
+  .section-hero-img {
+    height: 70vh;
+    position: relative;
+    overflow: hidden;
+  }
+  .section-hero-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.75) saturate(0.8);
+  }
+  .section-hero-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(248,245,239,0.95) 100%);
+  }
+  .section-hero-img-text {
+    position: absolute;
+    bottom: 60px;
+    left: 80px;
+    right: 80px;
+  }
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .section-label.light { color: var(--gold); }
+  .section-title-lg {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 68px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--black);
+  }
+  .section-title-lg.light { color: var(--off-white); }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .col-text {
+    padding: 100px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .col-img {
+    position: relative;
+    overflow: hidden;
+  }
+  .col-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+  .col-img:hover img { transform: scale(1.03); }
+
+  .body-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    line-height: 1.7;
+    color: #3A3530;
+    font-weight: 300;
+    margin-bottom: 30px;
+  }
+
+  .body-small {
+    font-size: 11px;
+    line-height: 2;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    font-weight: 300;
+    max-width: 480px;
+  }
+
+  .gold-rule {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 30px 0;
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--black);
+    color: var(--off-white);
+  }
+  .stat-item {
+    padding: 60px 50px;
+    border-right: 1px solid rgba(255,255,255,0.06);
+    text-align: center;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .stat-label {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  /* ========================
+     PAGE 3 — COLEÇÃO
+  ======================== */
+  #page-colecao {
+    background: var(--dark-bg);
+    padding: 0;
+  }
+
+  .collection-header {
+    padding: 120px 80px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+  }
+
+  .collection-intro .section-title-lg.light {
+    max-width: 600px;
+  }
+
+  .collection-filter {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+  .filter-btn {
+    background: none;
+    border: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    cursor: none;
+    padding: 8px 0;
+    border-bottom: 1px solid transparent;
+    transition: all 0.3s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  .caps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(201,168,76,0.08);
+  }
+
+  .cap-card {
+    background: #0D0C09;
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: none;
+    transition: background 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .cap-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(201,168,76,0.08) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .cap-card:hover::before { opacity: 1; }
+  .cap-card:hover { background: #141209; }
+
+  .cap-img {
+    width: 100%;
+    max-width: 220px;
+    height: 200px;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+  }
+  .cap-card:hover .cap-img { transform: translateY(-8px) rotate(-3deg); }
+
+  .cap-color-name {
+    margin-top: 28px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--off-white);
+    letter-spacing: 0.1em;
+  }
+  .cap-color-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-top: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .cap-price {
+    margin-top: 16px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    font-weight: 300;
+  }
+
+  /* Hover detail */
+  .cap-hover-detail {
+    position: absolute;
+    bottom: -60px;
+    left: 0; right: 0;
+    text-align: center;
+    padding: 20px;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    transition: bottom 0.3s ease;
+  }
+  .cap-card:hover .cap-hover-detail { bottom: 0; }
+
+  /* ========================
+     PAGE 4 — EXPERIÊNCIA
+  ======================== */
+  #page-experiencia {
+    background: var(--off-white);
+    color: var(--black);
+  }
+
+  .exp-hero {
+    height: 80vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+  }
+  .exp-hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      linear-gradient(135deg, #1a1508 0%, #2D2210 40%, #1a1508 100%);
+  }
+  .exp-hero-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.05;
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 50px,
+      rgba(201,168,76,0.5) 50px,
+      rgba(201,168,76,0.5) 51px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 50px,
+      rgba(201,168,76,0.5) 50px,
+      rgba(201,168,76,0.5) 51px
+    );
+  }
+  .exp-hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 80px;
+    max-width: 800px;
+  }
+  .exp-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 300;
+    color: var(--off-white);
+    line-height: 1.3;
+    font-style: italic;
+    margin-bottom: 30px;
+  }
+  .exp-quote-attr {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .exp-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid rgba(0,0,0,0.08);
+  }
+
+  .exp-feature {
+    padding: 70px 60px;
+    border-right: 1px solid rgba(0,0,0,0.08);
+    position: relative;
+  }
+  .exp-feature:last-child { border-right: none; }
+
+  .exp-feature-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    font-weight: 300;
+    color: rgba(201,168,76,0.15);
+    line-height: 1;
+    position: absolute;
+    top: 40px;
+    right: 40px;
+  }
+
+  .exp-feature-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--black);
+    margin-bottom: 16px;
+    margin-top: 30px;
+  }
+
+  .exp-feature-text {
+    font-size: 11px;
+    line-height: 2;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  .exp-cta-band {
+    background: var(--gold);
+    padding: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .exp-cta-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--black);
+    line-height: 1.2;
+    max-width: 500px;
+  }
+  .btn-dark {
+    background: var(--black);
+    color: var(--gold);
+    border: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    padding: 18px 40px;
+    cursor: none;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+    white-space: nowrap;
+    display: inline-block;
+  }
+  .btn-dark:hover { background: #1a1a1a; }
+
+  /* ========================
+     PAGE 5 — CONTATO
+  ======================== */
+  #page-contato {
+    background: var(--dark-bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    flex: 1;
+    min-height: 100vh;
+  }
+
+  .contact-left {
+    background: #0D0C09;
+    padding: 140px 80px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .contact-left-top .section-title-lg.light {
+    margin-bottom: 30px;
+  }
+
+  .contact-info-block {
+    margin-top: 60px;
+  }
+
+  .contact-info-item {
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+  .contact-info-label {
+    font-size: 8px;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+  .contact-info-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--off-white);
+    font-weight: 300;
+  }
+
+  .contact-partners-logos {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-top: 60px;
+  }
+
+  .partner-logo-small {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .partner-logo-small img { height: 20px; filter: brightness(0) invert(1) opacity(0.5); }
+  .partner-logo-small span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    font-style: italic;
+    letter-spacing: 0.1em;
+  }
+  .partner-sep {
+    width: 1px;
+    height: 20px;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .contact-right {
+    background: var(--off-white);
+    padding: 140px 80px 80px;
+    color: var(--black);
+  }
+
+  .contact-form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--black);
+    margin-bottom: 10px;
+  }
+  .contact-form-sub {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.15em;
+    margin-bottom: 50px;
+  }
+
+  .form-field {
+    margin-bottom: 30px;
+  }
+  .form-label {
+    display: block;
+    font-size: 8px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .form-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(0,0,0,0.15);
+    padding: 12px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--black);
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .form-input:focus { border-bottom-color: var(--gold-dark); }
+  .form-input::placeholder {
+    color: rgba(0,0,0,0.2);
+    font-style: italic;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+
+  .form-select-custom {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(0,0,0,0.15);
+    padding: 12px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--black);
+    font-weight: 300;
+    outline: none;
+    cursor: none;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  textarea.form-input {
+    resize: none;
+    height: 80px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+  }
+
+  .form-submit {
+    background: var(--black);
+    color: var(--off-white);
+    border: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    padding: 18px 50px;
+    cursor: none;
+    font-weight: 500;
+    margin-top: 20px;
+    transition: all 0.3s;
+    width: 100%;
+  }
+  .form-submit:hover { background: var(--gold-dark); }
+
+  /* ========================
+     FOOTER
+  ======================== */
+  footer {
+    background: var(--black);
+    padding: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .footer-brand-bolt { width: 20px; opacity: 0.7; }
+  .footer-brand-text {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .footer-copy {
+    font-size: 9px;
+    color: rgba(200,192,180,0.3);
+    letter-spacing: 0.15em;
+  }
+  .footer-bar {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    font-style: italic;
+    color: rgba(200,192,180,0.3);
+    letter-spacing: 0.1em;
+  }
+
+  /* ========================
+     TRANSITIONS
+  ======================== */
+  .page-transition {
+    position: fixed;
+    inset: 0;
+    background: var(--gold);
+    z-index: 500;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    pointer-events: none;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-in {
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--dark-bg); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* Bolt SVG inline */
+  .bolt-svg path { transition: fill 0.3s; }
+
+  /* Alentejo photo placeholder */
+  .alentejo-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Photo mosaic for parceria */
+  .photo-mosaic {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    height: 600px;
+    gap: 2px;
+  }
+  .mosaic-main {
+    grid-row: 1 / 3;
+    overflow: hidden;
+  }
+  .mosaic-main img { width: 100%; height: 100%; object-fit: cover; }
+  .mosaic-side { overflow: hidden; }
+  .mosaic-side img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.85); }
+
+  /* Cap color swatches */
+  .swatches {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .swatch {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: none;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .swatch:hover, .swatch.active {
+    border-color: var(--gold);
+    transform: scale(1.2);
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Page transition overlay -->
+<div class="page-transition" id="pageTransition"></div>
+
+<!-- NAV -->
+<nav>
+  <div style="display:flex;align-items:center;">
+    <a href="#" class="nav-logo-tb" onclick="showPage('home')">
+      <svg class="bolt-svg" width="16" height="24" viewBox="0 0 24 36" fill="none">
+        <path d="M14 0L0 20H10L8 36L24 14H14L16 0Z" fill="#C9A84C"/>
+        <path d="M14 0L0 20H10L8 36L24 14H14L16 0Z" fill="none" stroke="#000" stroke-width="1"/>
+      </svg>
+      THUNDERBÕLT
+    </a>
+    <span class="nav-sep">×</span>
+    <a href="https://barrocal.pt" target="_blank" class="nav-logo-bar">São Lourenço do Barrocal</a>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')">Início</a></li>
+    <li><a href="#" onclick="showPage('parceria')">Parceria</a></li>
+    <li><a href="#" onclick="showPage('colecao')">Coleção</a></li>
+    <li><a href="#" onclick="showPage('experiencia')">Experiência</a></li>
+    <li><a href="#" onclick="showPage('contato')">Contacto</a></li>
+  </ul>
+  <a href="#" class="nav-cta" onclick="showPage('colecao')">Descobrir</a>
+</nav>
+
+<!-- ======================== PAGE 1: HOME ======================== -->
+<div id="page-home" class="page active">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-line-left"></div>
+  <div class="hero-line-right"></div>
+  
+  <div class="hero-content">
+    <p class="hero-eyebrow">Parceria Exclusiva · Edição Limitada · 2025</p>
+    
+    <div class="hero-collab">
+      <div class="hero-tb-logo">
+        <svg class="bolt" viewBox="0 0 48 70" fill="none">
+          <path d="M28 0L0 38H18L14 70L48 28H28L32 0Z" fill="#C9A84C"/>
+          <path d="M28 0L0 38H18L14 70L48 28H28L32 0Z" fill="none" stroke="#000" stroke-width="1.5"/>
+        </svg>
+        <span class="brand-name">THUNDERBÕLT</span>
+      </div>
+      
+      <div class="hero-x">×</div>
+      
+      <div class="hero-bar-logo">
+        <div class="bar-emblem">B</div>
+        <div class="bar-name">São Lourenço<br>do Barrocal</div>
+      </div>
+    </div>
+
+    <h1 class="hero-title">
+      O Alentejo<br>
+      <em>Redefinido</em>
+    </h1>
+    
+    <p class="hero-sub">
+      Onde o luxo rural encontra<br>
+      o estilo contemporâneo português
+    </p>
+    
+    <div class="hero-actions">
+      <a href="#" class="btn-primary" onclick="showPage('colecao')">Ver Coleção</a>
+      <a href="#" class="btn-ghost" onclick="showPage('parceria')">A Nossa História</a>
+    </div>
+  </div>
+  
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Rolar</span>
+  </div>
+</div>
+
+<!-- ======================== PAGE 2: PARCERIA ======================== -->
+<div id="page-parceria" class="page">
+  <div style="padding-top:88px; background: var(--off-white);">
+    
+    <!-- Intro section -->
+    <div class="two-col" style="min-height:85vh;">
+      <div class="col-text" style="background:var(--off-white);">
+        <span class="section-label">A Parceria</span>
+        <h2 class="section-title-lg" style="margin-bottom:30px;">
+          Dois mundos.<br>
+          Uma visão.
+        </h2>
+        <div class="gold-rule"></div>
+        <p class="body-text">
+          Thunderbõlt e São Lourenço do Barrocal partilham uma filosofia: a excelência não é um detalhe — é uma postura perante a vida.
+        </p>
+        <p class="body-small">
+          Nascida nos campos dourados do Alentejo e temperada pelo espírito contemporâneo de Thunderbõlt, esta parceria exclusiva celebra o melhor de dois universos: a sofisticação rural de um dos mais premiados hotéis de Portugal, e o design ousado de uma marca portuguesa emergente.<br><br>
+          Cada boné desta coleção foi pensado para quem vive com intensidade — dentro e fora das paredes do Barrocal.
+        </p>
+        <div style="margin-top:40px;">
+          <a href="#" class="btn-primary" onclick="showPage('colecao')" style="font-size:9px;">Ver Coleção Exclusiva</a>
+        </div>
+      </div>
+      
+      <div class="col-img">
+        <!-- Alentejo landscape placeholder -->
+        <div style="width:100%;height:100%;min-height:600px;background:linear-gradient(135deg, #8B7355 0%, #C4A882 30%, #D4B896 50%, #8B7355 80%, #6B5340 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 80px,rgba(255,255,255,0.03) 80px,rgba(255,255,255,0.03) 81px);"></div>
+          <!-- Decorative olive tree silhouette -->
+          <svg viewBox="0 0 400 500" width="300" opacity="0.15" fill="#2D1A0E">
+            <ellipse cx="200" cy="180" rx="130" ry="100"/>
+            <ellipse cx="150" cy="150" rx="80" ry="65"/>
+            <ellipse cx="250" cy="160" rx="90" ry="70"/>
+            <rect x="190" y="260" width="20" height="200" rx="10"/>
+            <rect x="140" y="350" width="120" height="12" rx="6"/>
+          </svg>
+          <div style="position:absolute;bottom:40px;left:40px;font-family:'Cormorant Garamond',serif;font-size:13px;color:rgba(255,255,255,0.5);font-style:italic;letter-spacing:0.15em;">Monsaraz, Alentejo</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stat-grid">
+      <div class="stat-item">
+        <div class="stat-number">200</div>
+        <div class="stat-label">Anos de História</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">8</div>
+        <div class="stat-label">Cores Exclusivas</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Alma Alentejana</div>
+      </div>
+    </div>
+
+    <!-- Second section -->
+    <div class="two-col">
+      <div class="col-img">
+        <div style="width:100%;height:100%;min-height:500px;background:linear-gradient(160deg, #1a1508 0%, #2D2210 60%, #1a1508 100%);display:flex;align-items:center;justify-content:center;">
+          <!-- Cork pattern -->
+          <svg viewBox="0 0 300 300" width="280" opacity="0.08" fill="#C9A84C">
+            <circle cx="150" cy="150" r="140" fill="none" stroke="#C9A84C" stroke-width="1"/>
+            <circle cx="150" cy="150" r="100" fill="none" stroke="#C9A84C" stroke-width="1"/>
+            <circle cx="150" cy="150" r="60" fill="none" stroke="#C9A84C" stroke-width="1"/>
+            <line x1="10" y1="150" x2="290" y2="150" stroke="#C9A84C" stroke-width="0.5"/>
+            <line x1="150" y1="10" x2="150" y2="290" stroke="#C9A84C" stroke-width="0.5"/>
+          </svg>
+          <div style="position:relative;z-index:2;text-align:center;">
+            <!-- Hat mockup in dark section -->
+            <img src="https://i.imgur.com/fE40i51.png" alt="Boné Verde" style="width:220px;filter:drop-shadow(0 30px 60px rgba(0,0,0,0.8));" onerror="this.style.display='none'">
+          </div>
+        </div>
+      </div>
+
+      <div class="col-text" style="background:var(--black);color:var(--off-white);">
+        <span class="section-label light">Filosofia de Design</span>
+        <h2 class="section-title-lg light" style="margin-bottom:30px;">
+          Feito para<br>
+          durar.
+        </h2>
+        <div class="gold-rule"></div>
+        <p class="body-text" style="color:rgba(248,245,239,0.75);">
+          Cada boné é construído com materiais premium, reflectindo a mesma atenção ao detalhe que caracteriza São Lourenço do Barrocal.
+        </p>
+        <p class="body-small" style="color:var(--text-muted);">
+          O logótipo Thunderbõlt, bordado com fio dourado, evoca a elegância discreta dos hóspedes do Barrocal. Uma peça que se porta no campo, na cidade, e em todo o caminho entre os dois.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ======================== PAGE 3: COLEÇÃO ======================== -->
+<div id="page-colecao" class="page">
+  <div style="padding-top:88px;">
+    
+    <div class="collection-header">
+      <div class="collection-intro">
+        <span class="section-label light">Coleção Exclusiva</span>
+        <h2 class="section-title-lg light">Thunderbõlt<br><em style="color:var(--gold);">× Barrocal</em></h2>
+      </div>
+      <div>
+        <p class="body-small" style="color:var(--text-muted);max-width:340px;text-align:right;">
+          8 cores. 1 boné. Infinitas formas de viver o Alentejo com estilo.
+        </p>
+      </div>
+    </div>
+
+    <div class="caps-grid">
+      <!-- Cap 1: Branco -->
+      <div class="cap-card">
+        <img class="cap-img" src="https://i.imgur.com/3fFP51G.png" alt="Boné Branco" onerror="this.src=''; this.style.background='rgba(255,255,255,0.05)'; this.style.borderRadius='8px';">
+        <div class="cap-color-dot" style="background:#F5F5F0;"></div>
+        <div class="cap-color-name">Branco Níveo</div>
+        <div class="cap-price">Edição Barrocal</div>
+        <div class="cap-hover-detail">→ Explorar</div>
+      </div>
+
+      <!-- Cap 2: Amarelo -->
+      <div class="cap-card">
+        <img class="cap-img" src="https://i.imgur.com/6GWBp8h.png" alt="Boné Amarelo" onerror="this.src=''; this.style.background='rgba(255,255,255,0.05)'; this.style.borderRadius='8px';">
+        <div class="cap-color-dot" style="background:#E8C84A;"></div>
+        <div class="cap-color-name">Dourado Alentejano</div>
+        <div class="cap-price">Edição Barrocal</div>
+        <div class="cap-hover-detail">→ Explorar</div>
+      </div>
+
+      <!-- Cap 3: Laranja -->
+      <div class="cap-card">
+        <img class="cap-img" src="https://i.imgur.com/I0vY427.png" alt="Boné Laranja" onerror="this.src=''; this.style.background='rgba(255,255,255,0.05)'; this.style.borderRadius='8px';">
+        <div class="cap-color-dot" style="background:#E87840;"></div>
+        <div class="cap-color-name">Pôr do Sol</div>
+        <div class="cap-price">Edição Barrocal</div>
+        <div class="cap-hover-detail">→ Explorar</div>
+      </div>
+
+      <!-- Cap 4: Rosa -->
+      <div class="cap-card">
+        <img class="cap-img" src="https://i.imgur.com/JoYcZ9s.png" alt="Boné Rosa" onerror="this.src=''; this.style.background='rgba(255,255,255,0.05)'; this.style.borderRadius='8px';">
+        <div class="cap-color-dot" style="background:#E890B0;"></div>
+        <div class="cap-color-name">Rosa Quartz</div>
+        <div class="cap-price">Edição Barrocal</div>
+        <div class="cap-hover-detail">→ Explorar</div>
+      </div>
+
+      <!-- Cap 5: Violeta -->
+      <div class="cap-card">
+        <img class="cap-img" src="https://i.imgur.com/aTXcxME.png" alt="Boné Violeta" onerror="this.src=''; this.style.background='rgba(255,255,255,0.05)'; this.style.borderRadius='8px';">
+        <div class="cap-color-dot" style="background:#8060B0;"></div>
+        <div class="cap-color-name">Violeta Monsaraz</div>
+        <div class="cap-price">Edição Barrocal</div>
+        <div class="cap-hover-detail">→ Explorar</div>
+      </div>
+
+      <!-- Cap 6: Verde -->
+      <div class="cap-card">
+        <img class="cap-img" src="https://i.imgur.com/fE40i51.png" alt="Boné Verde" onerror="this.src=''; this.style.background='rgba(255,255,255,0.05)'; this.style.borderRadius='8px';">
+        <div class="cap-color-dot" style="background:#2D5A3D;"></div>
+        <div class="cap-color-name">Verde Montado</div>
+        <div class="cap-price">Edição Barrocal</div>
+        <div class="cap-hover-detail">→ Explorar</div>
+      </div>
+
+      <!-- Cap 7: Vermelho -->
+      <div class="cap-card">
+        <img class="cap-img" src="https://i.imgur.com/CKMbLe8.png" alt="Boné Vermelho" onerror="this.src=''; this.style.background='rgba(255,255,255,0.05)'; this.style.borderRadius='8px';">
+        <div class="cap-color-dot" style="background:#C03030;"></div>
+        <div class="cap-color-name">Vermelho Vinho</div>
+        <div class="cap-price">Edição Barrocal</div>
+        <div class="cap-hover-detail">→ Explorar</div>
+      </div>
+
+      <!-- Cap 8: Azul -->
+      <div class="cap-card">
+        <img class="cap-img" src="https://i.imgur.com/9MQksPc.png" alt="Boné Azul" onerror="this.src=''; this.style.background='rgba(255,255,255,0.05)'; this.style.borderRadius='8px';">
+        <div class="cap-color-dot" style="background:#3060A8;"></div>
+        <div class="cap-color-name">Azul Alqueva</div>
+        <div class="cap-price">Edição Barrocal</div>
+        <div class="cap-hover-detail">→ Explorar</div>
+      </div>
+    </div>
+
+    <!-- Collection note -->
+    <div style="padding:80px;text-align:center;background:#0D0C09;border-top:1px solid rgba(201,168,76,0.08);">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:0.2em;color:var(--text-muted);font-style:italic;margin-bottom:30px;">
+        Cada boné é disponível exclusivamente no Hotel São Lourenço do Barrocal e em thunderbolt.com
+      </p>
+      <a href="#" class="btn-primary" onclick="showPage('contato')">Solicitar Informações</a>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== PAGE 4: EXPERIÊNCIA ======================== -->
+<div id="page-experiencia" class="page">
+  <div style="padding-top:88px;">
+    
+    <div class="exp-hero">
+      <div class="exp-hero-bg"></div>
+      <div class="exp-hero-pattern"></div>
+      <div class="exp-hero-content">
+        <p class="exp-quote">
+          "O verdadeiro luxo é poder vestir o território que te acolhe."
+        </p>
+        <p class="exp-quote-attr">— Thunderbõlt × São Lourenço do Barrocal, 2025</p>
+      </div>
+    </div>
+
+    <div class="exp-features" style="background:var(--off-white);">
+      <div class="exp-feature">
+        <div class="exp-feature-num">01</div>
+        <div class="exp-feature-title">Herdade Histórica</div>
+        <p class="exp-feature-text">
+          São Lourenço do Barrocal é uma herdade com mais de 200 anos, situada junto a Monsaraz. Um lugar onde o tempo abranda e os sentidos aguçam — o cenário perfeito para uma coleção que celebra a autenticidade.
+        </p>
+      </div>
+      <div class="exp-feature">
+        <div class="exp-feature-num">02</div>
+        <div class="exp-feature-title">Exclusividade Garantida</div>
+        <p class="exp-feature-text">
+          Esta coleção está disponível em número limitado, reservada a hóspedes do hotel e clientes seleccionados. Cada boné vem acompanhado de um certificado de autenticidade e uma carta da parceria.
+        </p>
+      </div>
+      <div class="exp-feature">
+        <div class="exp-feature-num">03</div>
+        <div class="exp-feature-title">Qualidade Premium</div>
+        <p class="exp-feature-text">
+          Materiais cuidadosamente seleccionados, bordado dourado com fio metálico, e acabamentos de primeira linha. A qualidade que os hóspedes do Barrocal esperam, agora numa peça que podem levar consigo.
+        </p>
+      </div>
+    </div>
+
+    <!-- Visual gallery area -->
+    <div style="background:var(--black);padding:80px;display:grid;grid-template-columns:1fr 2px 1fr;gap:60px;align-items:center;">
+      <div>
+        <span class="section-label light" style="margin-bottom:20px;display:block;">Como Adquirir</span>
+        <p class="body-text" style="color:rgba(248,245,239,0.7);font-size:18px;">
+          Disponível directamente no hotel durante a sua estadia, ou por encomenda online através do nosso formulário de contacto.
+        </p>
+        <div class="gold-rule"></div>
+        <p class="body-small" style="color:var(--text-muted);">
+          Hóspedes de São Lourenço do Barrocal beneficiam de envio gratuito e embalagem especial em caixa Thunderbõlt × Barrocal.
+        </p>
+        <div style="margin-top:40px;">
+          <a href="#" class="btn-primary" onclick="showPage('contato')">Encomendar</a>
+        </div>
+      </div>
+
+      <div style="background:rgba(201,168,76,0.15);height:200px;"></div>
+
+      <div style="text-align:center;">
+        <img src="https://i.imgur.com/3fFP51G.png" alt="Boné Branco" style="max-width:280px;width:100%;filter:drop-shadow(0 20px 50px rgba(0,0,0,0.6));" onerror="this.style.display='none'">
+        <div style="margin-top:20px;">
+          <div class="swatches" style="justify-content:center;">
+            <div class="swatch active" style="background:#F5F5F0;" onclick="changeCap(this, 'https://i.imgur.com/3fFP51G.png')"></div>
+            <div class="swatch" style="background:#E8C84A;" onclick="changeCap(this, 'https://i.imgur.com/6GWBp8h.png')"></div>
+            <div class="swatch" style="background:#E87840;" onclick="changeCap(this, 'https://i.imgur.com/I0vY427.png')"></div>
+            <div class="swatch" style="background:#E890B0;" onclick="changeCap(this, 'https://i.imgur.com/JoYcZ9s.png')"></div>
+            <div class="swatch" style="background:#8060B0;" onclick="changeCap(this, 'https://i.imgur.com/aTXcxME.png')"></div>
+            <div class="swatch" style="background:#2D5A3D;" onclick="changeCap(this, 'https://i.imgur.com/fE40i51.png')"></div>
+            <div class="swatch" style="background:#C03030;" onclick="changeCap(this, 'https://i.imgur.com/CKMbLe8.png')"></div>
+            <div class="swatch" style="background:#3060A8;" onclick="changeCap(this, 'https://i.imgur.com/9MQksPc.png')"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-cta-band">
+      <p class="exp-cta-text">
+        Pronto para viver<br>
+        o Alentejo de uma<br>
+        forma diferente?
+      </p>
+      <a href="https://barrocal.pt/reservations/" target="_blank" class="btn-dark">Reservar no Barrocal</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ======================== PAGE 5: CONTACTO ======================== -->
+<div id="page-contato" class="page">
+  <div style="padding-top:88px;" class="contact-split">
+    
+    <div class="contact-left">
+      <div class="contact-left-top">
+        <span class="section-label light" style="margin-bottom:20px;display:block;">Contacto</span>
+        <h2 class="section-title-lg light">
+          Fale<br>connosco.
+        </h2>
+        <div class="gold-rule"></div>
+        <p class="body-small" style="color:var(--text-muted);">
+          Para encomendas, parcerias, ou simplesmente para saber mais sobre esta coleção exclusiva, a nossa equipa está disponível para o receber.
+        </p>
+      </div>
+
+      <div class="contact-info-block">
+        <div class="contact-info-item">
+          <div class="contact-info-label">Hotel</div>
+          <div class="contact-info-value">São Lourenço do Barrocal</div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-label">Morada</div>
+          <div class="contact-info-value">7200-177 Monsaraz, Portugal</div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-label">Telefone</div>
+          <div class="contact-info-value">+351 266 247 140</div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-label">Email</div>
+          <div class="contact-info-value">reservations@barrocal.pt</div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-label">Marca</div>
+          <div class="contact-info-value">Thunderbõlt</div>
+        </div>
+      </div>
+
+      <div class="contact-partners-logos">
+        <div class="partner-logo-small">
+          <svg width="20" height="28" viewBox="0 0 24 36" fill="none">
+            <path d="M14 0L0 20H10L8 36L24 14H14L16 0Z" fill="rgba(201,168,76,0.4)"/>
+          </svg>
+          <span>Thunderbõlt</span>
+        </div>
+        <div class="partner-sep"></div>
+        <div class="partner-logo-small">
+          <span>São Lourenço do Barrocal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-right">
+      <h3 class="contact-form-title">Envie uma mensagem</h3>
+      <p class="contact-form-sub">Respondemos em menos de 24 horas</p>
+
+      <div>
+        <div class="form-row">
+          <div class="form-field">
+            <label class="form-label">Nome</label>
+            <input type="text" class="form-input" placeholder="O seu nome">
+          </div>
+          <div class="form-field">
+            <label class="form-label">Apelido</label>
+            <input type="text" class="form-input" placeholder="O seu apelido">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="email@exemplo.com">
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Assunto</label>
+          <select class="form-input form-select-custom">
+            <option value="">Seleccionar…</option>
+            <option>Encomenda de Boné</option>
+            <option>Parceria Comercial</option>
+            <option>Reserva no Barrocal</option>
+            <option>Informações Gerais</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Mensagem</label>
+          <textarea class="form-input" placeholder="Como podemos ajudá-lo?"></textarea>
+        </div>
+
+        <button class="form-submit" onclick="submitForm(this)">Enviar Mensagem</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <svg width="16" height="24" viewBox="0 0 24 36" fill="none">
+      <path d="M14 0L0 20H10L8 36L24 14H14L16 0Z" fill="#C9A84C" opacity="0.7"/>
+    </svg>
+    <span class="footer-brand-text">Thunderbõlt</span>
+  </div>
+  <span class="footer-copy">© 2025 Thunderbõlt × São Lourenço do Barrocal. Todos os direitos reservados.</span>
+  <span class="footer-bar">São Lourenço do Barrocal, Monsaraz</span>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button, .cap-card, .swatch').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(2)';
+    ring.style.width = '60px';
+    ring.style.height = '60px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+    ring.style.width = '36px';
+    ring.style.height = '36px';
+  });
+});
+
+// Page navigation
+function showPage(name) {
+  const transition = document.getElementById('pageTransition');
+  
+  // Animate out
+  transition.style.transform = 'scaleY(1)';
+  transition.style.transition = 'transform 0.35s cubic-bezier(0.76,0,0.24,1)';
+  transition.style.transformOrigin = 'bottom';
+  
+  setTimeout(() => {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    window.scrollTo(0, 0);
+    
+    // Animate in
+    transition.style.transformOrigin = 'top';
+    transition.style.transform = 'scaleY(0)';
+  }, 380);
+}
+
+// Cap color switcher on experience page
+function changeCap(el, src) {
+  document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+  const img = el.closest('div').previousElementSibling;
+  if(img && img.tagName === 'IMG') {
+    img.style.opacity = '0';
+    img.style.transform = 'translateY(10px)';
+    img.style.transition = 'all 0.3s';
+    setTimeout(() => {
+      img.src = src;
+      img.style.opacity = '1';
+      img.style.transform = 'translateY(0)';
+    }, 300);
+  }
+}
+
+// Form submit feedback
+function submitForm(btn) {
+  btn.textContent = '✓ Mensagem Enviada';
+  btn.style.background = '#2D5A3D';
+  btn.style.letterSpacing = '0.2em';
+  setTimeout(() => {
+    btn.textContent = 'Enviar Mensagem';
+    btn.style.background = '';
+  }, 3000);
+}
+
+// Scroll reveal (simple)
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.stat-item, .exp-feature, .cap-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(30px)';
+  el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
